@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Official Kemenag RI / BDK Denpasar Palette */
+  --color-kemenag-950: #06381c;
+  --color-kemenag-900: #0a5a2e;
+  --color-kemenag-800: #0c6935;
+  --color-kemenag-700: #0e7a3e;
+  --color-kemenag-600: #168a48;
+  --color-kemenag-100: #e6f3eb;
+  --color-kemenag-50: #f1f8f4;
+
+  /* Celebration Gold (TPI ZI 2026 Poster) */
+  --color-gold-800: #6b5208;
+  --color-gold-700: #85660c;
+  --color-gold-600: #a88218;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #d4af37;
+  --color-gold-200: #efe1b0;
+  --color-gold-50: #fcf9ef;
+
+  /* Official Neutrals */
+  --color-canvas: #f3f6f4;
+  --color-ink: #1a1a1a;
+  --color-muted: #5a5a5a;
+
+  /* Semantic Status Colors */
+  --color-status-ok: #1e9e4a;
+  --color-status-warn: #e8a800;
+  --color-status-err: #d32f2f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #1a1a1a;
+    background-color: #f3f6f4;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact pentagon mask for the official Kemenag RI (Ikhlas Beramal) emblem */
+.kemenag-pentagon-clip {
+  clip-path: polygon(49.6% 2.2%, 98% 35%, 79.8% 91.6%, 19.6% 91.6%, 1.6% 35%);
+}
+
+/* Custom range sliders aligned to Kemenag Green & Gold */
+input[type="range"].mozaig-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"].mozaig-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0e7a3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 90, 46, 0.35);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].mozaig-slider.slider-gold::-webkit-slider-thumb {
+  background: #a88218;
+}
+
+input[type="range"].mozaig-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].mozaig-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0e7a3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 90, 46, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].mozaig-slider.slider-gold::-moz-range-thumb {
+  background: #a88218;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
