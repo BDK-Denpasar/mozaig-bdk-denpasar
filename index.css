@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Official Kemenag RI / BDK Denpasar Palette */
+  --color-kemenag-950: #06381c;
+  --color-kemenag-900: #0a5a2e;
+  --color-kemenag-800: #0c6935;
+  --color-kemenag-700: #0e7a3e;
+  --color-kemenag-600: #168a48;
+  --color-kemenag-100: #e6f3eb;
+  --color-kemenag-50: #f1f8f4;
+
+  /* Celebration Gold (TPI ZI 2026 Poster) */
+  --color-gold-800: #6b5208;
+  --color-gold-700: #85660c;
+  --color-gold-600: #a88218;
+  --color-gold-500: #c9a227;
+  --color-gold-400: #d4af37;
+  --color-gold-200: #efe1b0;
+  --color-gold-50: #fcf9ef;
+
+  /* Official Neutrals */
+  --color-canvas: #f3f6f4;
+  --color-ink: #1a1a1a;
+  --color-muted: #5a5a5a;
+
+  /* Semantic Status Colors */
+  --color-status-ok: #1e9e4a;
+  --color-status-warn: #e8a800;
+  --color-status-err: #d32f2f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #1a1a1a;
+    background-color: #eaf2ed;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #ebf3ee 0%, #f4f8f5 48%, #e8f1ec 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft, dignified executive card surfaces & hover motion */
+.mozaig-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%);
+  box-shadow:
+    0 1px 2px rgba(6, 78, 59, 0.04),
+    0 8px 24px -10px rgba(6, 78, 59, 0.1);
+}
+
+.mozaig-surface-hover {
+  background: linear-gradient(180deg, #ffffff 0%, #fafdfb 100%);
+  box-shadow:
+    0 1px 2px rgba(6, 78, 59, 0.04),
+    0 6px 20px -10px rgba(6, 78, 59, 0.09);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.mozaig-surface-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 10px -4px rgba(6, 78, 59, 0.08),
+    0 16px 32px -12px rgba(6, 78, 59, 0.16);
+}
+
+/* Subtle section backdrop tint for visual depth without clutter */
+.mozaig-section-band {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(230, 243, 235, 0.55) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Exact pentagon mask for the official Kemenag RI (Ikhlas Beramal) emblem */
+.kemenag-pentagon-clip {
+  clip-path: polygon(49.6% 2.2%, 98% 35%, 79.8% 91.6%, 19.6% 91.6%, 1.6% 35%);
+}
+
+/* Custom range sliders aligned to Kemenag Green & Gold */
+input[type="range"].mozaig-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"].mozaig-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0e7a3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 90, 46, 0.35);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].mozaig-slider.slider-gold::-webkit-slider-thumb {
+  background: #a88218;
+}
+
+input[type="range"].mozaig-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].mozaig-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0e7a3e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 90, 46, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].mozaig-slider.slider-gold::-moz-range-thumb {
+  background: #a88218;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
